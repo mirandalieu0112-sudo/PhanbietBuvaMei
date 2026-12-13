@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lớp Học Hoa Ngữ A1–A2: Phân Biệt 不 (bù) vs. 沒 / 沒有 (méi / méiyǒu)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tone.js for Game Sound Effects -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Google Fonts: Mulish (Vietnamese) & Noto Sans TC (Traditional Chinese) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Mulish', sans-serif;
+            background: linear-gradient(135deg, #dbeafe 0%, #f1f5f9 50%, #ffedd5 100%);
+            user-select: none;
+            overflow-x: hidden;
+        }
+        .zh-text {
+            font-family: 'Noto Sans TC', 'Mulish', sans-serif;
+        }
+
+        /* Cobalt Blue (#2563EB) & Coral Orange (#F97316) EdTech Landscape Phone Frame */
+        .bw-phone-frame {
+            background: linear-gradient(145deg, #2563EB, #4f46e5, #F97316);
+            border-radius: 38px;
+            padding: 12px;
+            box-shadow: 
+                0 25px 55px -12px rgba(37, 99, 235, 0.35),
+                inset 0 2px 5px rgba(255, 255, 255, 0.75),
+                inset 0 -3px 6px rgba(15, 23, 42, 0.35);
+            position: relative;
+            border: 3px solid #eff6ff;
+        }
+
+        /* Side Hardware Buttons */
+        .phone-btn-vol {
+            position: absolute;
+            top: -5px;
+            left: 145px;
+            width: 78px;
+            height: 4px;
+            background: #2563EB;
+            border-radius: 4px 4px 0 0;
+            box-shadow: 0 -1px 2px rgba(37, 99, 235, 0.3);
+        }
+        .phone-btn-power {
+            position: absolute;
+            top: -5px;
+            left: 242px;
+            width: 42px;
+            height: 4px;
+            background: #F97316;
+            border-radius: 4px 4px 0 0;
+            box-shadow: 0 -1px 2px rgba(249, 115, 22, 0.3);
+        }
+
+        /* Inner Screen (Soft Cream White #F8FAFC for Maximum Traditional Chinese Legibility) */
+        .bw-phone-screen {
+            background-color: #F8FAFC;
+            border-radius: 28px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 0 16px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Punch-hole Front Camera (Landscape left-center) */
+        .punch-hole-camera {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 13px;
+            height: 13px;
+            background: radial-gradient(circle at 35% 35%, #1e293b, #020617 70%);
+            border-radius: 50%;
+            border: 1.5px solid #3b82f6;
+            z-index: 50;
+            box-shadow: 0 0 4px rgba(15, 23, 42, 0.45);
+        }
+
+        /* 3D Floating EdTech Buttons (Cobalt Blue & Coral Orange) */
+        .btn-3d-black {
+            background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 100%);
+            box-shadow: 0 6px 0 #1E3A8A, 0 10px 15px rgba(37, 99, 235, 0.32);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-3d-black:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #1E3A8A, 0 14px 20px rgba(37, 99, 235, 0.42);
+        }
+        .btn-3d-black:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #1E3A8A, 0 4px 8px rgba(37, 99, 235, 0.28);
+        }
+
+        .btn-3d-slate {
+            background: linear-gradient(180deg, #F97316 0%, #EA580C 100%);
+            box-shadow: 0 6px 0 #9A3412, 0 10px 15px rgba(249, 115, 22, 0.32);
+            transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-3d-slate:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #9A3412, 0 14px 20px rgba(249, 115, 22, 0.42);
+        }
+        .btn-3d-slate:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #9A3412, 0 4px 8px rgba(249, 115, 22, 0.28);
+        }
+
+        .btn-3d-white {
+            background: linear-gradient(180deg, #ffffff 0%, #eff6ff 100%);
+            box-shadow: 0 5px 0 #2563EB, 0 8px 12px rgba(37, 99, 235, 0.2);
+            border: 2px solid #2563EB;
+            transition: all 0.15s ease;
+        }
+        .btn-3d-white:hover { transform: translateY(-2px); }
+        .btn-3d-white:active { transform: translateY(3px); box-shadow: 0 2px 0 #2563EB; }
+
+        /* 3D Flashcard Flip */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1); }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+
+        /* Custom Scrollbar */
+        .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #e2e8f0; border-radius: 10px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #3B82F6; border-radius: 10px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #F97316; }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-float { animation: floatSlow 3s ease-in-out infinite; }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.94); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .animate-pop { animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 md:p-6">
+
+    <!-- Orientation Notice for Portrait Mobile Users -->
+    <div class="block sm:hidden bg-gradient-to-r from-[#2563EB] to-[#F97316] text-white font-bold text-xs px-4 py-2 rounded-full mb-2 shadow-md text-center animate-bounce">
+        📱 Xoay ngang điện thoại để trải nghiệm Lớp học Hoa ngữ chuẩn nhất nhé! 🔄
+    </div>
+
+    <!-- COBALT BLUE (#2563EB) & CORAL ORANGE (#F97316) LANDSCAPE DEVICE CONTAINER -->
+    <div class="bw-phone-frame w-full max-w-[1060px] h-[590px] sm:h-[615px] md:h-[635px] flex flex-col">
+        <!-- Hardware Buttons -->
+        <div class="phone-btn-vol"></div>
+        <div class="phone-btn-power"></div>
+
+        <!-- INNER SCREEN -->
+        <div class="bw-phone-screen w-full h-full flex flex-col relative">
+            <!-- Fireworks Particle Canvas Overlay -->
+            <canvas id="fireworks-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+            <!-- Punch-Hole Front Camera -->
+            <div class="punch-hole-camera" title="Camera trước"></div>
+
+            <!-- TOP STATUS BAR (Cobalt & Coral EdTech Style) -->
+            <header class="h-9 bg-gradient-to-r from-[#1D4ED8] via-[#2563EB] to-[#EA580C] text-white px-8 flex items-center justify-between text-xs font-bold shrink-0 z-20 border-b border-blue-200">
+                <div class="flex items-center gap-3">
+                    <span id="clock-display" class="text-white drop-shadow-sm">16:24</span>
+                    <span class="bg-white text-slate-900 px-2.5 py-0.5 rounded-full text-[11px] font-black flex items-center gap-1 shadow-sm">
+                        🎓 Lớp học Hoa ngữ A1–A2
+                    </span>
+                </div>
+
+                <!-- Center App Mini Title when not on Home -->
+                <div id="top-bar-title" class="hidden md:flex items-center gap-2 bg-white text-slate-900 px-3 py-0.5 rounded-full border border-blue-200 font-extrabold shadow-sm">
+                    <span class="zh-text text-xs text-[#2563EB]">不 (bù / bú)</span>
+                    <span class="text-slate-400">VS</span>
+                    <span class="zh-text text-xs text-[#EA580C]">沒 / 沒有 (méi / méiyǒu)</span>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <!-- Score Pill -->
+                    <div class="bg-white text-slate-900 px-2.5 py-0.5 rounded-full flex items-center gap-1 shadow-sm font-black">
+                        <span>⭐</span>
+                        <span id="global-score">0</span> điểm
+                    </div>
+                    <!-- Sound Toggle -->
+                    <button id="sound-btn" onclick="toggleSound()" class="w-6 h-6 rounded-full bg-white/20 hover:bg-white/35 flex items-center justify-center text-white transition" title="Bật/Tắt âm thanh">
+                        <i id="sound-icon" class="fas fa-volume-up text-[11px]"></i>
+                    </button>
+                    <div class="flex items-center gap-1.5 text-white drop-shadow-sm">
+                        <i class="fas fa-wifi"></i>
+                        <i class="fas fa-signal"></i>
+                        <span>100%</span>
+                        <i class="fas fa-battery-full text-white"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- MAIN CONTENT VIEWPORT -->
+            <main id="app-viewport" class="flex-1 overflow-y-auto custom-scroll pl-8 pr-5 py-3 relative flex flex-col">
+
+                <!-- ==================== 1. HOME SCREEN ==================== -->
+                <section id="view-home" class="h-full flex flex-col items-center justify-between py-2 animate-pop">
+                    <!-- Decorative EdTech Blobs -->
+                    <div class="absolute top-10 left-16 w-48 h-48 bg-blue-300/25 rounded-full blur-2xl pointer-events-none"></div>
+                    <div class="absolute bottom-10 right-16 w-52 h-52 bg-orange-300/25 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <!-- Top Hero Badge -->
+                    <div class="mt-1 flex items-center gap-2 bg-slate-900 text-white px-4 py-1.5 rounded-full shadow-md">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#F97316] animate-ping"></span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider">📘 Chuyên đề Ngữ pháp Sơ cấp A1–A2 (TBCL Level 1–2) 🇹🇼</span>
+                    </div>
+
+                    <!-- Main Title Card -->
+                    <div class="text-center max-w-3xl z-10 my-auto">
+                        <div class="inline-block bg-white border-2 border-slate-200 px-4 py-1 rounded-xl mb-2 shadow-sm">
+                            <h1 class="text-xl sm:text-2xl md:text-3xl font-black text-slate-900 leading-tight">
+                                🔵 Phân Biệt Từ Phủ Định Tiếng Hoa 🟠
+                            </h1>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-2.5">
+                            <!-- Card 1: 不 (bù / bú) -->
+                            <div class="bg-white border-2 border-[#3B82F6] rounded-2xl shadow-lg overflow-hidden animate-float">
+                                <div class="bg-[#2563EB] text-white text-[11px] font-extrabold py-1 px-3 uppercase tracking-wide flex justify-between">
+                                    <span>🚫 Phủ định mặc định</span>
+                                    <span>Biến điệu: bù ➔ bú</span>
+                                </div>
+                                <div class="p-3.5">
+                                    <span class="zh-text text-3xl sm:text-4xl font-black text-[#1D4ED8] tracking-wider">不 (bù)</span>
+                                    <p class="text-xs font-bold text-slate-700 mt-1">Dùng cho ĐT thường (<span class="zh-text">是、知道</span>), tính từ (<span class="zh-text">貴、開心</span>), ĐT tâm lý/năng nguyện (<span class="zh-text">喜歡、想、會</span>) & tương lai.</p>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: 沒 / 沒有 -->
+                            <div class="bg-white border-2 border-[#F97316] rounded-2xl shadow-lg overflow-hidden animate-float" style="animation-delay: 0.4s;">
+                                <div class="bg-[#EA580C] text-white text-[11px] font-extrabold py-1 px-3 uppercase tracking-wide flex justify-between">
+                                    <span>⏳ Sở hữu & Đã xảy ra</span>
+                                    <span>Có thể lược 有</span>
+                                </div>
+                                <div class="p-3.5">
+                                    <span class="zh-text text-3xl sm:text-4xl font-black text-[#EA580C] tracking-wider">沒 / 沒有 (méi)</span>
+                                    <p class="text-xs font-bold text-slate-700 mt-1">Phủ định sở hữu <span class="zh-text">有</span> (không có), hành động đã qua (<span class="zh-text">昨天、今天早上</span>) và trải nghiệm đi với <span class="zh-text">過</span>.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-slate-900 font-bold bg-white border border-slate-200 rounded-xl px-4 py-1.5 inline-block shadow-sm">
+                            👋 Chào các bạn sinh viên! Hãy lật thẻ Flashcards có phát âm và chinh phục 4 vòng thi tương tác nhé! 🚀
+                        </p>
+                    </div>
+
+                    <!-- Floating Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-6 mb-2 z-10">
+                        <button onclick="switchMode('study')" class="btn-3d-black text-white font-extrabold px-6 sm:px-8 py-3 rounded-2xl flex items-center gap-3 text-base sm:text-lg cursor-pointer">
+                            <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-xl">
+                                📖
+                            </span>
+                            <div class="text-left">
+                                <div>1. Ôn Lý Thuyết & Thẻ</div>
+                                <div class="text-[11px] font-normal text-blue-100">📊 Quy tắc biến điệu + Lật thẻ nghe 🔊</div>
+                            </div>
+                        </button>
+
+                        <button onclick="switchMode('game')" class="btn-3d-slate text-white font-extrabold px-6 sm:px-8 py-3 rounded-2xl flex items-center gap-3 text-base sm:text-lg cursor-pointer">
+                            <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center text-xl">
+                                🎮
+                            </span>
+                            <div class="text-left">
+                                <div>2. Trò Chơi Luyện Tập</div>
+                                <div class="text-[11px] font-normal text-orange-100">🎯 4 vòng tính điểm + Bảng tổng kết 🏆</div>
+                            </div>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- ==================== 2. MODE 1: THEORY & FLASHCARDS ==================== -->
+                <section id="view-study" class="hidden h-full flex flex-col justify-between animate-pop">
+                    <!-- Top Header Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2 shrink-0 bg-slate-900 text-white px-3 py-1.5 rounded-2xl shadow-sm">
+                        <button onclick="switchMode('home')" class="bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-1 rounded-xl flex items-center gap-1.5 text-xs sm:text-sm transition">
+                            <i class="fas fa-arrow-left"></i> 🏠 Trang chủ
+                        </button>
+
+                        <div class="flex gap-1.5">
+                            <button id="subtab-theory" onclick="switchStudyTab('theory')" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-[#3B82F6] text-white shadow-sm transition">
+                                📘 Phần 1: Lý thuyết & Mẹo 3 giây
+                            </button>
+                            <button id="subtab-flashcards" onclick="switchStudyTab('flashcards')" class="px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-600 transition">
+                                🗂️ Phần 2: Thẻ Ví Dụ A2 (15 thẻ 🔊)
+                            </button>
+                        </div>
+
+                        <button onclick="switchMode('game')" class="btn-3d-slate text-white font-extrabold px-3.5 py-1 rounded-xl text-xs sm:text-sm cursor-pointer">
+                            🎮 Vào chơi 4 vòng ➔
+                        </button>
+                    </div>
+
+                    <!-- SUB-VIEW 1A: CORE THEORY -->
+                    <div id="study-theory-content" class="flex-1 overflow-y-auto custom-scroll bg-white rounded-2xl border-2 border-slate-200 shadow-sm p-3 space-y-3 text-xs sm:text-sm">
+                        <!-- 3-Second Quick Tip Banner -->
+                        <div class="bg-gradient-to-r from-blue-50 to-orange-50 border-2 border-slate-300 rounded-xl p-3">
+                            <h3 class="font-black text-slate-900 text-sm flex items-center gap-2 mb-2">
+                                ⚡ Mẹo Nhớ Nhanh (Tóm tắt 3 giây)
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <div class="bg-white p-2.5 rounded-xl border-2 border-[#F97316]">
+                                    👉 Hỏi <strong>"có hay không"</strong> hoặc <strong>"đã xảy ra chưa"</strong> ➔ Dùng <span class="zh-text font-black text-white bg-[#EA580C] px-2 py-0.5 rounded">沒 / 沒有</span>
+                                </div>
+                                <div class="bg-white p-2.5 rounded-xl border-2 border-[#3B82F6]">
+                                    👉 Hỏi <strong>"phải không, thích không, muốn không, tính chất thế nào"</strong> ➔ Dùng <span class="zh-text font-black text-white bg-[#2563EB] px-2 py-0.5 rounded">不</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2-Column Rules Grid -->
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+                            <!-- Column 1: 不 -->
+                            <div class="border-2 border-[#3B82F6] rounded-xl overflow-hidden">
+                                <div class="bg-[#2563EB] text-white px-3 py-2 font-extrabold flex items-center justify-between">
+                                    <span>1️⃣ Quy tắc dùng 「不 (bù / bú)」</span>
+                                    <button onclick="speakChinese('他不是學生。他在公司很不開心。')" class="bg-white text-[#1D4ED8] hover:bg-blue-50 px-2 py-0.5 rounded-lg text-xs font-extrabold">🔊 Nghe</button>
+                                </div>
+                                <div class="p-3 space-y-2.5 text-slate-900">
+                                    <div>
+                                        <span class="bg-[#2563EB] text-white font-extrabold px-2 py-0.5 rounded text-xs">1. Động từ thông thường & Tính từ</span>
+                                        <p class="mt-1">Dùng cho phần lớn động từ (<span class="zh-text font-bold">是, 知道, 來</span>) và tính từ (<span class="zh-text font-bold">開心</span>):</p>
+                                        <div class="bg-blue-50/80 p-2 rounded-lg mt-1 space-y-1 border border-blue-200">
+                                            <p class="flex items-center justify-between">
+                                                <span><span class="zh-text font-bold text-slate-950">他不是學生。</span> (Anh ấy không phải học sinh.)</span>
+                                                <button onclick="speakChinese('他不是學生')" class="text-[#2563EB] font-bold px-1">🔊</button>
+                                            </p>
+                                            <p class="flex items-center justify-between">
+                                                <span><span class="zh-text font-bold text-slate-950">他在公司很不開心。</span> (Ở công ty anh ấy rất không vui.)</span>
+                                                <button onclick="speakChinese('他在公司很不開心')" class="text-[#2563EB] font-bold px-1">🔊</button>
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <span class="bg-[#2563EB] text-white font-extrabold px-2 py-0.5 rounded text-xs">2. Đứng trước ĐT tâm lý / năng nguyện</span>
+                                        <p class="mt-1">Đặt <span class="zh-text font-bold">「不」</span> ngay trước <span class="zh-text font-bold">喜歡, 想, 會</span>, không đặt trước động từ chính:</p>
+                                        <div class="bg-blue-50/80 p-2 rounded-lg mt-1 space-y-1 border border-blue-200">
+                                            <p class="flex items-center justify-between">
+                                                <span><span class="zh-text font-bold text-slate-950">他不喜歡工作。</span> (Anh ấy không thích làm việc.)</span>
+                                                <button onclick="speakChinese('他不喜歡工作')" class="text-[#2563EB] font-bold px-1">🔊</button>
+                                            </p>
+                                            <p class="flex items-center justify-between">
+                                                <span><span class="zh-text font-bold text-slate-950">他不想去上班。</span> (Anh ấy không muốn đi làm.)</span>
+                                                <button onclick="speakChinese('他不想去上班')" class="text-[#2563EB] font-bold px-1">🔊</button>
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-slate-900 text-white p-2.5 rounded-xl">
+                                        <span class="bg-[#F97316] text-white font-black px-2 py-0.5 rounded text-xs">3. Quy tắc biến điệu bắt buộc của 「不」</span>
+                                        <ul class="mt-1.5 space-y-1 text-xs">
+                                            <li class="flex items-center justify-between">
+                                                <span>• Trước <strong>thanh 1, 2, 3</strong> ➔ Giữ thanh 4 (<strong>bù</strong>): <span class="zh-text font-bold underline text-blue-300">不喜歡 (bù xǐhuān)</span></span>
+                                                <button onclick="speakChinese('不喜歡')" class="bg-white/20 px-1.5 rounded">🔊</button>
+                                            </li>
+                                            <li class="flex items-center justify-between">
+                                                <span>• Trước <strong>thanh 4</strong> ➔ Đổi thanh 2 (<strong>bú</strong>): <span class="zh-text font-bold underline text-orange-300">不是 (bú shì)</span></span>
+                                                <button onclick="speakChinese('不是')" class="bg-white/20 px-1.5 rounded">🔊</button>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Column 2: 沒 / 沒有 -->
+                            <div class="border-2 border-[#F97316] rounded-xl overflow-hidden">
+                                <div class="bg-[#EA580C] text-white px-3 py-2 font-extrabold flex items-center justify-between">
+                                    <span>2️⃣ Quy tắc dùng 「沒 / 沒有 (méi / méiyǒu)」</span>
+                                    <button onclick="speakChinese('他沒有作業。他昨天沒去上班。')" class="bg-white text-[#EA580C] hover:bg-orange-50 px-2 py-0.5 rounded-lg text-xs font-extrabold">🔊 Nghe</button>
+                                </div>
+                                <div class="p-3 space-y-2.5 text-slate-900">
+                                    <p class="text-xs bg-orange-50 border border-orange-200 p-2 rounded-lg font-semibold">
+                                        💡 Lưu ý: Trong nhiều trường hợp, <span class="zh-text font-bold">「沒」</span> và <span class="zh-text font-bold">「沒有」</span> dùng thay thế cho nhau vì có thể lược bỏ chữ <span class="zh-text font-bold">「有」</span>.
+                                    </p>
+
+                                    <div>
+                                        <span class="bg-[#EA580C] text-white font-extrabold px-2 py-0.5 rounded text-xs">1. Phủ định sở hữu / tồn tại (沒有 = không có)</span>
+                                        <div class="bg-orange-50/80 p-2 rounded-lg mt-1 space-y-1 border border-orange-200">
+                                            <p class="flex items-center justify-between">
+                                                <span><span class="zh-text font-bold text-slate-950">他沒有作業 / 沒作業。</span> (Anh ấy không có bài tập.)</span>
+                                                <button onclick="speakChinese('他沒有作業')" class="text-[#EA580C] font-bold px-1">🔊</button>
+                                            </p>
+                                            <p class="flex items-center justify-between">
+                                                <span><span class="zh-text font-bold text-slate-950">他覺得工作沒有意思。</span> (Anh ấy thấy việc nhàm chán.)</span>
+                                                <button onclick="speakChinese('他覺得工作沒有意思')" class="text-[#EA580C] font-bold px-1">🔊</button>
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <span class="bg-[#EA580C] text-white font-extrabold px-2 py-0.5 rounded text-xs">2. Phủ định hành động đã hoàn thành / đã xảy ra</span>
+                                        <div class="bg-orange-50/80 p-2 rounded-lg mt-1 space-y-1.5 border border-orange-200">
+                                            <p class="flex items-center justify-between">
+                                                <span>• Quá khứ (<span class="zh-text font-bold">昨天</span>): <span class="zh-text font-bold text-slate-950">他昨天沒（有）去上班。</span></span>
+                                                <button onclick="speakChinese('他昨天沒有去上班')" class="text-[#EA580C] font-bold px-1">🔊</button>
+                                            </p>
+                                            <p class="flex items-center justify-between">
+                                                <span>• Đã qua trong ngày (<span class="zh-text font-bold">也</span> trước <span class="zh-text font-bold">沒</span>): <span class="zh-text font-bold text-slate-950">他今天也沒去公司。</span></span>
+                                                <button onclick="speakChinese('他今天也沒去公司')" class="text-[#EA580C] font-bold px-1">🔊</button>
+                                            </p>
+                                            <p class="flex items-center justify-between">
+                                                <span>• Đi với <span class="zh-text font-bold">「過」</span>: <span class="zh-text font-bold text-slate-950">老闆沒有問過他為什麼。</span></span>
+                                                <button onclick="speakChinese('老闆沒有問過他為什麼')" class="text-[#EA580C] font-bold px-1">🔊</button>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SUB-VIEW 1B: INTERACTIVE FLASHCARDS -->
+                    <div id="study-flashcards-content" class="hidden flex-1 flex flex-col justify-between space-y-2">
+                        <!-- Category Filter Buttons -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2 rounded-xl border border-slate-200">
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="filterFlashcards('all')" id="fc-filter-all" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-slate-900 text-white">Tất cả (15 thẻ)</button>
+                                <button onclick="filterFlashcards('bu')" id="fc-filter-bu" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-blue-50 text-[#1D4ED8] hover:bg-blue-100 border border-blue-200">Nhóm A: Dùng 「不」 (6)</button>
+                                <button onclick="filterFlashcards('mei')" id="fc-filter-mei" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-orange-50 text-[#EA580C] hover:bg-orange-100 border border-orange-200">Nhóm B: Dùng 「沒/沒有」 (6)</button>
+                                <button onclick="filterFlashcards('compare')" id="fc-filter-compare" class="px-3 py-1 rounded-lg text-xs font-extrabold bg-indigo-50 text-indigo-800 hover:bg-indigo-100 border border-indigo-200">Nhóm C: Đối chiếu (3)</button>
+                            </div>
+                            <span id="fc-counter" class="text-xs font-black text-slate-900 bg-slate-100 px-3 py-1 rounded-full">Thẻ 1 / 15</span>
+                        </div>
+
+                        <!-- Interactive Flip Card Area -->
+                        <div class="max-w-2xl mx-auto w-full my-auto">
+                            <div class="perspective-1000 w-full h-56 sm:h-64 cursor-pointer" onclick="flipFlashcard()">
+                                <div id="flashcard-inner" class="transform-style-3d relative w-full h-full">
+                                    <!-- FRONT SIDE (Crisp White EdTech Card) -->
+                                    <div id="fc-front" class="backface-hidden absolute inset-0 bg-white border-2 border-[#3B82F6] rounded-3xl p-5 shadow-xl flex flex-col items-center justify-between text-center">
+                                        <div class="w-full flex items-center justify-between">
+                                            <span id="fc-group-badge" class="bg-[#2563EB] text-white text-xs font-extrabold px-3 py-1 rounded-full">Nhóm A: Dùng 「不」</span>
+                                            <button onclick="event.stopPropagation(); speakCurrentFlashcard();" class="bg-blue-50 hover:bg-blue-100 text-[#1D4ED8] border border-blue-200 font-extrabold px-3.5 py-1 rounded-xl text-xs flex items-center gap-1.5 shadow-sm transition">
+                                                🔊 Nghe phát âm
+                                            </button>
+                                        </div>
+
+                                        <div class="my-auto space-y-2">
+                                            <p id="fc-zh" class="zh-text text-2xl sm:text-3xl font-black text-slate-950 leading-snug">我不喝咖啡，我喜歡喝茶。</p>
+                                            <p id="fc-pinyin" class="text-sm sm:text-base font-bold text-[#2563EB]">Wǒ bù hē kāfēi, wǒ xǐhuān hē chá.</p>
+                                        </div>
+
+                                        <div class="text-xs font-bold text-slate-400 flex items-center gap-1.5">
+                                            <i class="fas fa-sync-alt"></i> Bấm vào thẻ để lật xem nghĩa tiếng Việt & giải thích
+                                        </div>
+                                    </div>
+
+                                    <!-- BACK SIDE (Deep Slate & Coral EdTech Card) -->
+                                    <div id="fc-back" class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-[#1E3A8A] via-[#2563EB] to-[#EA580C] text-white border-2 border-white rounded-3xl p-5 shadow-xl flex flex-col items-center justify-between text-center">
+                                        <div class="w-full flex items-center justify-between">
+                                            <span class="bg-white text-slate-900 text-xs font-black px-3 py-1 rounded-full">Nghĩa & Ngữ pháp</span>
+                                            <button onclick="event.stopPropagation(); speakCurrentFlashcard();" class="bg-white/20 hover:bg-white/30 text-white border border-white/40 font-extrabold px-3.5 py-1 rounded-xl text-xs flex items-center gap-1.5">
+                                                🔊 Nghe lại
+                                            </button>
+                                        </div>
+
+                                        <div class="my-auto space-y-2.5">
+                                            <p id="fc-vi" class="text-lg sm:text-xl font-extrabold text-white drop-shadow-sm leading-snug">Tôi không uống cà phê, tôi thích uống trà.</p>
+                                            <div id="fc-note" class="bg-white text-slate-900 rounded-2xl p-2.5 text-xs sm:text-sm font-bold shadow-sm">
+                                                Thói quen hiện tại; 不 đứng trước thanh 1 (hē) giữ nguyên thanh 4 (bù).
+                                            </div>
+                                        </div>
+
+                                        <div class="text-xs font-bold text-white/90">
+                                            Bấm lần nữa để quay lại mặt chữ Phồn thể 🔄
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Flashcard Navigation Controls -->
+                            <div class="flex items-center justify-center gap-4 mt-3">
+                                <button onclick="prevFlashcard()" class="bg-white hover:bg-slate-100 text-slate-900 font-extrabold px-5 py-2 rounded-xl border-2 border-slate-300 shadow-sm text-xs sm:text-sm flex items-center gap-2 transition">
+                                    <i class="fas fa-chevron-left"></i> Thẻ trước
+                                </button>
+                                <button onclick="flipFlashcard()" class="btn-3d-black text-white font-extrabold px-5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+                                    <i class="fas fa-rotate"></i> Lật thẻ
+                                </button>
+                                <button onclick="nextFlashcard()" class="bg-white hover:bg-slate-100 text-slate-900 font-extrabold px-5 py-2 rounded-xl border-2 border-slate-300 shadow-sm text-xs sm:text-sm flex items-center gap-2 transition">
+                                    Thẻ sau <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== 3. MODE 2: 4-ROUND PRACTICE GAME ==================== -->
+                <section id="view-game" class="hidden h-full flex flex-col justify-between space-y-2.5 animate-pop">
+                    <!-- Top Header Bar -->
+                    <div class="flex items-center justify-between bg-slate-900 text-white px-3 py-1.5 rounded-2xl shadow-sm shrink-0">
+                        <button onclick="switchMode('home')" class="bg-white/15 hover:bg-white/25 text-white font-bold px-3 py-1 rounded-xl flex items-center gap-1.5 text-xs transition">
+                            <i class="fas fa-home"></i> 🏠 Trang chủ
+                        </button>
+                        <span class="font-extrabold text-xs sm:text-sm">🎮 Thử Thách Luyện Tập 4 Vòng 🎯</span>
+                        <button onclick="switchMode('study')" class="bg-[#3B82F6] hover:bg-blue-500 text-white font-extrabold px-3 py-1 rounded-xl text-xs transition shadow-sm">
+                            📖 Xem lý thuyết
+                        </button>
+                    </div>
+
+                    <!-- Round Selector Bar -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0">
+                        <button onclick="selectRound(1)" id="round-tab-1" class="p-2 rounded-xl border-2 text-left transition flex items-center justify-between bg-[#2563EB] text-white border-blue-700 shadow-sm">
+                            <div>
+                                <div class="text-[10px] font-bold text-blue-100">Vòng 1 (10 câu)</div>
+                                <div class="text-xs font-black">🎯 Trắc nghiệm</div>
+                            </div>
+                            <span id="round-status-1" class="text-xs bg-white text-[#1D4ED8] px-2 py-0.5 rounded-full font-black">0/10</span>
+                        </button>
+
+                        <button onclick="selectRound(2)" id="round-tab-2" class="p-2 rounded-xl border-2 text-left transition flex items-center justify-between bg-white text-slate-900 border-slate-200 hover:border-[#F97316]">
+                            <div>
+                                <div class="text-[10px] font-bold text-[#EA580C]">Vòng 2 (10 câu)</div>
+                                <div class="text-xs font-black">✍️ Điền khuyết kép</div>
+                            </div>
+                            <span id="round-status-2" class="text-xs bg-orange-100 text-[#EA580C] px-2 py-0.5 rounded-full font-bold">0/10</span>
+                        </button>
+
+                        <button onclick="selectRound(3)" id="round-tab-3" class="p-2 rounded-xl border-2 text-left transition flex items-center justify-between bg-white text-slate-900 border-slate-200 hover:border-[#3B82F6]">
+                            <div>
+                                <div class="text-[10px] font-bold text-[#2563EB]">Vòng 3 (10 câu)</div>
+                                <div class="text-xs font-black">🔊 Biến điệu & Lỗi sai</div>
+                            </div>
+                            <span id="round-status-3" class="text-xs bg-blue-100 text-[#1D4ED8] px-2 py-0.5 rounded-full font-bold">0/10</span>
+                        </button>
+
+                        <button onclick="selectRound(4)" id="round-tab-4" class="p-2 rounded-xl border-2 text-left transition flex items-center justify-between bg-white text-slate-900 border-slate-200 hover:border-[#F97316]">
+                            <div>
+                                <div class="text-[10px] font-bold text-[#EA580C]">Vòng 4 (10 câu)</div>
+                                <div class="text-xs font-black">💬 Phản xạ chính phản</div>
+                            </div>
+                            <span id="round-status-4" class="text-xs bg-orange-100 text-[#EA580C] px-2 py-0.5 rounded-full font-bold">0/10</span>
+                        </button>
+                    </div>
+
+                    <!-- Progress Bar for Active Round -->
+                    <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden shrink-0">
+                        <div id="round-progress-bar" class="h-full bg-gradient-to-r from-[#2563EB] to-[#F97316] transition-all duration-300" style="width: 16%"></div>
+                    </div>
+
+                    <!-- Dynamic Question Container -->
+                    <div id="game-stage" class="flex-1 overflow-y-auto custom-scroll flex flex-col justify-between gap-2.5">
+                        <!-- Rendered via JS -->
+                    </div>
+                </section>
+
+                <!-- ==================== 4. FINAL GAME SUMMARY BOARD ==================== -->
+                <section id="view-summary" class="hidden h-full flex flex-col items-center justify-center text-center animate-pop">
+                    <div class="bg-white border-2 border-[#2563EB] rounded-3xl overflow-hidden max-w-2xl w-full shadow-2xl">
+                        <div class="bg-gradient-to-r from-[#1D4ED8] to-[#EA580C] text-white py-3 px-6 font-black text-sm sm:text-base tracking-wider uppercase">
+                            🏆 BẢNG TỔNG KẾT THÀNH TÍCH CUỐI GAME 🏆
+                        </div>
+                        <div class="p-5 space-y-3.5">
+                            <div class="text-4xl animate-bounce">🎉</div>
+                            <h3 id="final-rank-title" class="text-xl sm:text-2xl font-black text-slate-950">Xuất sắc! Bậc Thầy Ngữ Pháp A2!</h3>
+                            <p class="text-xs sm:text-sm text-slate-700 font-semibold">Bạn đã hoàn thành các thử thách phân biệt <span class="zh-text font-bold text-[#2563EB]">不 (bù)</span> và <span class="zh-text font-bold text-[#EA580C]">沒 / 沒有 (méi / méiyǒu)</span>.</p>
+
+                            <!-- Round Breakdown -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+                                <div class="bg-blue-50 border border-blue-200 p-2.5 rounded-2xl">
+                                    <div class="font-bold text-[#1D4ED8]">Vòng 1: Trắc nghiệm</div>
+                                    <div id="sum-r1" class="text-lg font-black text-slate-950 mt-0.5">0 / 10</div>
+                                </div>
+                                <div class="bg-orange-50 border border-orange-200 p-2.5 rounded-2xl">
+                                    <div class="font-bold text-[#EA580C]">Vòng 2: Điền khuyết</div>
+                                    <div id="sum-r2" class="text-lg font-black text-slate-950 mt-0.5">0 / 10</div>
+                                </div>
+                                <div class="bg-blue-50 border border-blue-200 p-2.5 rounded-2xl">
+                                    <div class="font-bold text-[#1D4ED8]">Vòng 3: Biến điệu</div>
+                                    <div id="sum-r3" class="text-lg font-black text-slate-950 mt-0.5">0 / 10</div>
+                                </div>
+                                <div class="bg-orange-50 border border-orange-200 p-2.5 rounded-2xl">
+                                    <div class="font-bold text-[#EA580C]">Vòng 4: Phản xạ</div>
+                                    <div id="sum-r4" class="text-lg font-black text-slate-950 mt-0.5">0 / 10</div>
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900 text-white rounded-2xl p-3 flex items-center justify-around shadow-md">
+                                <div>
+                                    <div class="text-[11px] text-slate-300 uppercase font-bold">Tổng điểm đạt được</div>
+                                    <div id="sum-total-pts" class="text-2xl font-black text-[#F97316]">0 điểm</div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+                                <button onclick="resetAllGame()" class="btn-3d-black text-white font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+                                    🔄 Chơi lại từ đầu
+                                </button>
+                                <button onclick="switchMode('study')" class="btn-3d-white text-slate-900 font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm cursor-pointer">
+                                    🗂️ Ôn lại thẻ Flashcards
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- BOTTOM NAVIGATION GESTURE BAR (Samsung One UI Style) -->
+            <footer class="h-6 bg-slate-100 border-t border-slate-200 flex items-center justify-center gap-12 text-slate-500 text-[11px] shrink-0">
+                <button onclick="switchMode('game')" class="hover:text-[#2563EB] transition px-3" title="Luyện tập 4 vòng"><i class="fas fa-bars"></i></button>
+                <button onclick="switchMode('home')" class="hover:text-[#2563EB] transition px-4" title="Màn hình chính"><i class="far fa-square"></i></button>
+                <button onclick="goBack()" class="hover:text-[#2563EB] transition px-3" title="Quay lại"><i class="fas fa-chevron-left"></i></button>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ENGINE & DATA ==================== -->
+    <script>
+        /* ==================== 1. AUDIO & SPEECH SYNTHESIS ==================== */
+        let soundOn = true;
+        let synth = null;
+        let viewHistory = ['home'];
+
+        /* ==================== FIREWORKS ENGINE ==================== */
+        let fwParticles = [];
+        let fwAnimId = null;
+
+        function launchFireworks(burstCount = 3) {
+            const canvas = document.getElementById('fireworks-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            const colors = ['#2563EB', '#3B82F6', '#F97316', '#EA580C', '#10B981', '#FACC15', '#EC4899', '#8B5CF6'];
+
+            for (let b = 0; b < burstCount; b++) {
+                const cx = canvas.width * (0.2 + Math.random() * 0.6);
+                const cy = canvas.height * (0.2 + Math.random() * 0.45);
+                const particleTotal = 36;
+
+                for (let i = 0; i < particleTotal; i++) {
+                    const angle = (Math.PI * 2 * i) / particleTotal + (Math.random() - 0.5) * 0.2;
+                    const speed = 2.2 + Math.random() * 4.5;
+                    fwParticles.push({
+                        x: cx,
+                        y: cy,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        decay: 0.016 + Math.random() * 0.012,
+                        color: colors[Math.floor(Math.random() * colors.length)],
+                        radius: 2.5 + Math.random() * 2.5
+                    });
+                }
+            }
+
+            if (!fwAnimId) {
+                animateFireworks();
+            }
+        }
+
+        function animateFireworks() {
+            const canvas = document.getElementById('fireworks-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            fwParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.08; // light gravity
+                p.vx *= 0.97;
+                p.vy *= 0.97;
+                p.alpha -= p.decay;
+
+                if (p.alpha > 0) {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            });
+
+            fwParticles = fwParticles.filter(p => p.alpha > 0);
+
+            if (fwParticles.length > 0) {
+                fwAnimId = requestAnimationFrame(animateFireworks);
+            } else {
+                fwAnimId = null;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+            }
+        }
+
+        function updateClock() {
+            const now = new Date();
+            const hh = String(now.getHours()).padStart(2, '0');
+            const mm = String(now.getMinutes()).padStart(2, '0');
+            const el = document.getElementById('clock-display');
+            if (el) el.textContent = `${hh}:${mm}`;
+        }
+        setInterval(updateClock, 10000);
+        updateClock();
+
+        function initAudio() {
+            if (!synth && typeof Tone !== 'undefined') {
+                synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                synth.volume.value = -8;
+            }
+        }
+
+        function playTone(type) {
+            if (!soundOn) return;
+            try {
+                initAudio();
+                if (typeof Tone !== 'undefined' && Tone.context.state !== 'running') {
+                    Tone.start();
+                }
+                const now = Tone.now();
+                if (type === 'click') {
+                    synth.triggerAttackRelease("C5", "32n", now);
+                } else if (type === 'flip') {
+                    synth.triggerAttackRelease("G4", "32n", now);
+                    synth.triggerAttackRelease("D5", "32n", now + 0.05);
+                } else if (type === 'correct') {
+                    synth.triggerAttackRelease("C5", "16n", now);
+                    synth.triggerAttackRelease("E5", "16n", now + 0.08);
+                    synth.triggerAttackRelease("G5", "16n", now + 0.16);
+                    synth.triggerAttackRelease("C6", "8n", now + 0.24);
+                } else if (type === 'wrong') {
+                    synth.triggerAttackRelease("E3", "8n", now);
+                    synth.triggerAttackRelease("Eb3", "4n", now + 0.12);
+                } else if (type === 'fanfare') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
+                    synth.triggerAttackRelease(["F5", "A5", "C6"], "8n", now + 0.18);
+                    synth.triggerAttackRelease(["G5", "B5", "D6", "G6"], "4n", now + 0.36);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundOn = !soundOn;
+            document.getElementById('sound-icon').className = soundOn ? 'fas fa-volume-up text-[11px]' : 'fas fa-volume-mute text-[11px] text-rose-300';
+            if (soundOn) playTone('click');
+        }
+
+        function speakChinese(text) {
+            try {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(text);
+                    utter.lang = 'zh-TW';
+                    utter.rate = 0.88;
+                    window.speechSynthesis.speak(utter);
+                }
+            } catch (e) {
+                console.warn("Speech synthesis unavailable:", e);
+            }
+        }
+
+        /* ==================== 2. FLASHCARDS DATA (PHẦN 2 - 15 THẺ) ==================== */
+        const FLASHCARDS = [
+            // Nhóm A: Ví dụ dùng 「不」
+            { group: 'bu', label: "Nhóm A: Dùng 「不」", zh: "我不喝咖啡，我喜歡喝茶。", pinyin: "Wǒ bù hē kāfēi, wǒ xǐhuān hē chá.", vi: "Tôi không uống cà phê, tôi thích uống trà.", note: "Thói quen hiện tại; 不 đứng trước thanh 1 (hē) giữ nguyên thanh 4 (bù)." },
+            { group: 'bu', label: "Nhóm A: Dùng 「不」", zh: "這件衣服不貴，很便宜。", pinyin: "Zhè jiàn yīfu bú guì, hěn piányí.", vi: "Bộ quần áo này không đắt, rất rẻ.", note: "Phủ định tính từ 貴 (thanh 4) ➔ 不 biến điệu thành thanh 2 (bú guì)." },
+            { group: 'bu', label: "Nhóm A: Dùng 「不」", zh: "明天我不去學校，我要在家休息。", pinyin: "Míngtiān wǒ bú qù xuéxiào, wǒ yào zài jiā xiūxí.", vi: "Ngày mai tôi không đến trường, tôi muốn nghỉ ở nhà.", note: "Hành động chưa xảy ra ở tương lai (明天); 去 mang thanh 4 nên đọc là bú qù." },
+            { group: 'bu', label: "Nhóm A: Dùng 「不」", zh: "妹妹不會騎腳踏車。", pinyin: "Mèimei bú huì qí jiǎotàchē.", vi: "Em gái không biết đi xe đạp.", note: "Động từ năng nguyện 會 (thanh 4) ➔ dùng 不 và biến điệu thành bú huì." },
+            { group: 'bu', label: "Nhóm A: Dùng 「不」", zh: "我不太懂老師說的話。", pinyin: "Wǒ bú tài dǒng lǎoshī shuō de huà.", vi: "Tôi không hiểu rõ lắm lời thầy/cô nói.", note: "Cấu trúc 不太 + V/Adj; 太 mang thanh 4 nên đọc là bú tài." },
+            { group: 'bu', label: "Nhóm A: Dùng 「不」", zh: "老闆不知道他為什麼不來工作。", pinyin: "Lǎobǎn bù zhīdào tā wèishénme bù lái gōngzuò.", vi: "Sếp không biết tại sao anh ấy không đến làm việc.", note: "Động từ nhận thức 知道 (thanh 1) dùng bù zhīdào." },
+
+            // Nhóm B: Ví dụ dùng 「沒 / 沒有」
+            { group: 'mei', label: "Nhóm B: Dùng 「沒 / 沒有」", zh: "我沒有哥哥，只有一個妹妹。", pinyin: "Wǒ méiyǒu gēge, zhǐ yǒu yígè mèimei.", vi: "Tôi không có anh trai, chỉ có một em gái.", note: "Phủ định sự sở hữu 有 bắt buộc dùng 沒有." },
+            { group: 'mei', label: "Nhóm B: Dùng 「沒 / 沒有」", zh: "今天晚上我沒時間，我們明天再見面吧。", pinyin: "Jīntiān wǎnshang wǒ méi shíjiān, wǒmen míngtiān zài jiànmiàn ba.", vi: "Tối nay tôi không có thời gian, ngày mai chúng ta gặp nhau nhé.", note: "Lược bỏ 有 từ cụm 沒有時間 ➔ 沒時間." },
+            { group: 'mei', label: "Nhóm B: Dùng 「沒 / 沒有」", zh: "他昨天晚上沒看電視，他在準備考試。", pinyin: "Tā zuótiān wǎnshang méi kàn diànshì, tā zài zhǔnbèi kǎoshì.", vi: "Tối hôm qua anh ấy không xem tivi, anh ấy đang chuẩn bị thi.", note: "Có mốc thời gian quá khứ 昨天晚上 ➔ dùng 沒." },
+            { group: 'mei', label: "Nhóm B: Dùng 「沒 / 沒有」", zh: "我今天早上也沒吃早餐，現在好餓！", pinyin: "Wǒ jīntiān zǎoshang yě méi chī zǎocān, xiànzài hǎo è!", vi: "Sáng nay tôi cũng chưa ăn sáng, giờ đói quá!", note: "Thời điểm đã qua trong ngày (今天早上); chú ý phó từ 也 đứng trước 沒." },
+            { group: 'mei', label: "Nhóm B: Dùng 「沒 / 沒有」", zh: "我沒有去過臺灣，很想去旅遊。", pinyin: "Wǒ méiyǒu qù guo Táiwān, hěn xiǎng qù lǚyóu.", vi: "Tôi chưa từng đi Đài Loan, rất muốn đi du lịch.", note: "Đi với trợ từ 過 chỉ trải nghiệm chưa từng xảy ra trong quá khứ." },
+            { group: 'mei', label: "Nhóm B: Dùng 「沒 / 沒有」", zh: "他上個星期沒來上課，因為他感冒了。", pinyin: "Tā shàng gè xīngqī méi lái shàngkè, yīnwèi tā gǎnmào le.", vi: "Tuần trước bạn ấy không đến lớp, vì bạn ấy bị cảm rồi.", note: "Mốc thời gian quá khứ 上個星期 (tuần trước) ➔ dùng 沒." },
+
+            // Nhóm C: Cặp câu đối chiếu dễ nhầm lẫn
+            { group: 'compare', label: "Nhóm C: Đối chiếu ý nghĩa", zh: "他不買這雙鞋。 vs. 他沒買這雙鞋。", pinyin: "Tā bù mǎi zhè shuāng xié. vs. Tā méi mǎi zhè shuāng xié.", vi: "Anh ấy không muốn mua đôi giày này. vs. Anh ấy đã không mua đôi giày này.", note: "不買 = ý muốn/quyết định không mua; 沒買 = sự việc đã qua (đã không mua)." },
+            { group: 'compare', label: "Nhóm C: Đối chiếu ý nghĩa", zh: "我不吃牛肉。 vs. 我昨天沒吃晚飯。", pinyin: "Wǒ bù chī niúròu. vs. Wǒ zuótiān méi chī wǎnfàn.", vi: "Tôi không ăn thịt bò. vs. Hôm qua tôi đã không ăn cơm tối.", note: "不吃 = thói quen/kiêng ăn; 昨天沒吃 = hành động đã không xảy ra hôm qua." },
+            { group: 'compare', label: "Nhóm C: Đối chiếu ý nghĩa", zh: "週末我不去逛夜市。 vs. 上個週末我沒去逛夜市。", pinyin: "Zhōumò wǒ bú qù guàng yèshì. vs. Shàng gè zhōumò wǒ méi qù guàng yèshì.", vi: "Cuối tuần tôi không đi dạo chợ đêm. vs. Cuối tuần trước tôi đã không đi dạo chợ đêm.", note: "Tương lai/thói quen dùng 不; quá khứ (上個週末) dùng 沒." }
+        ];
+
+        let filteredCards = [...FLASHCARDS];
+        let fcIndex = 0;
+        let isCardFlipped = false;
+
+        function filterFlashcards(group) {
+            playTone('click');
+            filteredCards = group === 'all' ? [...FLASHCARDS] : FLASHCARDS.filter(c => c.group === group);
+            fcIndex = 0;
+            isCardFlipped = false;
+
+            ['all', 'bu', 'mei', 'compare'].forEach(g => {
+                const btn = document.getElementById(`fc-filter-${g}`);
+                if (!btn) return;
+                if (g === group) {
+                    btn.className = "px-3 py-1 rounded-lg text-xs font-extrabold bg-slate-900 text-white shadow-sm";
+                } else {
+                    btn.className = "px-3 py-1 rounded-lg text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200";
+                }
+            });
+
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const card = filteredCards[fcIndex];
+            const inner = document.getElementById('flashcard-inner');
+            inner.classList.remove('rotate-y-180');
+            isCardFlipped = false;
+
+            document.getElementById('fc-counter').textContent = `Thẻ ${fcIndex + 1} / ${filteredCards.length}`;
+            document.getElementById('fc-group-badge').textContent = card.label;
+            document.getElementById('fc-zh').textContent = card.zh;
+            document.getElementById('fc-pinyin').textContent = card.pinyin;
+            document.getElementById('fc-vi').textContent = card.vi;
+            document.getElementById('fc-note').textContent = card.note;
+        }
+
+        function flipFlashcard() {
+            playTone('flip');
+            isCardFlipped = !isCardFlipped;
+            const inner = document.getElementById('flashcard-inner');
+            inner.classList.toggle('rotate-y-180', isCardFlipped);
+        }
+
+        function prevFlashcard() {
+            playTone('click');
+            fcIndex = (fcIndex - 1 + filteredCards.length) % filteredCards.length;
+            renderFlashcard();
+        }
+
+        function nextFlashcard() {
+            playTone('click');
+            fcIndex = (fcIndex + 1) % filteredCards.length;
+            renderFlashcard();
+        }
+
+        function speakCurrentFlashcard() {
+            const card = filteredCards[fcIndex];
+            speakChinese(card.zh.replace('vs.', ''));
+        }
+
+        /* ==================== 3. GAME QUESTION BANK (PHẦN 3 - 4 VÒNG x 10 CÂU) ==================== */
+        const GAME_ROUNDS = {
+            // Vòng 1: Chọn đáp án đúng (不 / 沒 / 沒有) - 10 câu
+            1: [
+                {
+                    q: "他＿＿是大學生，他是老師。",
+                    pinyin: "Tā ______ shì dàxuéshēng, tā shì lǎoshī.",
+                    options: [
+                        { key: "A", text: "不" },
+                        { key: "B", text: "沒" },
+                        { key: "C", text: "沒有" }
+                    ],
+                    answer: "A",
+                    explanation: "Phủ định động từ 「是」 dùng <strong>不</strong> (đọc biến điệu là <strong>bú shì</strong> vì 是 mang thanh 4)."
+                },
+                {
+                    q: "我今天早上＿＿時間吃早餐。",
+                    pinyin: "Wǒ jīntiān zǎoshang ______ shíjiān chī zǎocān.",
+                    options: [
+                        { key: "A", text: "不" },
+                        { key: "B", text: "沒" },
+                        { key: "C", text: "不是很" }
+                    ],
+                    answer: "B",
+                    explanation: "Phủ định sự sở hữu 「有時間」 (có thời gian) ➔ lược bỏ 有 thành <strong>沒時間</strong>."
+                },
+                {
+                    q: "他昨天晚上＿＿看電視，因為他在準備考試。",
+                    pinyin: "Tā zuótiān wǎnshang ______ kàn diànshì, yīnwèi tā zài zhǔnbèi kǎoshì.",
+                    options: [
+                        { key: "A", text: "不" },
+                        { key: "B", text: "沒" },
+                        { key: "C", text: "不要" }
+                    ],
+                    answer: "B",
+                    explanation: "Câu có mốc thời gian quá khứ <strong>昨天晚上</strong> (tối hôm qua) ➔ dùng <strong>沒</strong>."
+                },
+                {
+                    q: "這件衣服＿＿貴，我覺得很便宜。",
+                    pinyin: "Zhè jiàn yīfu ______ guì, wǒ juéde hěn piányí.",
+                    options: [
+                        { key: "A", text: "不" },
+                        { key: "B", text: "沒" },
+                        { key: "C", text: "沒有" }
+                    ],
+                    answer: "A",
+                    explanation: "Phủ định tính từ <strong>貴</strong> (đắt) ➔ dùng <strong>不</strong> (biến điệu đọc là <strong>bú guì</strong>)."
+                },
+                {
+                    q: "我＿＿去過臺灣，希望明年能去旅遊。",
+                    pinyin: "Wǒ ______ qù guo Táiwān, xīwàng míngnián néng qù lǚyóu.",
+                    options: [
+                        { key: "A", text: "不" },
+                        { key: "B", text: "沒有" },
+                        { key: "C", text: "不太" }
+                    ],
+                    answer: "B",
+                    explanation: "Đi với trợ từ <strong>過</strong> (từng trải qua) chỉ trải nghiệm trong quá khứ ➔ dùng <strong>沒有</strong> (hoặc 沒)."
+                },
+                {
+                    q: "妹妹＿＿喜歡喝咖啡，她喜歡喝茶。",
+                    pinyin: "Mèimei ______ xǐhuān hē kāfēi, tā xǐhuān hē chá.",
+                    options: [
+                        { key: "A", text: "不" },
+                        { key: "B", text: "沒" },
+                        { key: "C", text: "沒有" }
+                    ],
+                    answer: "A",
+                    explanation: "Phủ định động từ tâm lý <strong>喜歡</strong> (thích) ➔ dùng <strong>不</strong> (giữ nguyên thanh 4: <strong>bù xǐhuān</strong>)."
+                },
+                {
+                    q: "我＿＿哥哥，只有一個妹妹。",
+                    pinyin: "Wǒ ______ gēge, zhǐ yǒu yígè mèimei.",
+                    options: [
+                        { key: "A", text: "不有" },
+                        { key: "B", text: "沒有" },
+                        { key: "C", text: "不" }
+                    ],
+                    answer: "B",
+                    explanation: "Phủ định động từ sở hữu <strong>有</strong> bắt buộc dùng <strong>沒有</strong> (tuyệt đối không nói 不有)."
+                },
+                {
+                    q: "明天我不去學校，我要在家休息；下個星期我也＿＿去。",
+                    pinyin: "Míngtiān wǒ bú qù xuéxiào... xià gè xīngqī wǒ yě ______ qù.",
+                    options: [
+                        { key: "A", text: "不" },
+                        { key: "B", text: "沒" },
+                        { key: "C", text: "沒有" }
+                    ],
+                    answer: "A",
+                    explanation: "Mốc thời gian <strong>下個星期</strong> (tuần sau - chưa xảy ra) ➔ dùng <strong>不</strong> (bú qù)."
+                },
+                {
+                    q: "妹妹還小，她＿＿會騎腳踏車。",
+                    pinyin: "Mèimei hái xiǎo, tā ______ huì qí jiǎotàchē.",
+                    options: [
+                        { key: "A", text: "沒" },
+                        { key: "B", text: "沒有" },
+                        { key: "C", text: "不" }
+                    ],
+                    answer: "C",
+                    explanation: "Phủ định động từ năng nguyện <strong>會</strong> (biết làm một kỹ năng) ➔ dùng <strong>不</strong> (bú huì)."
+                },
+                {
+                    q: "他上個星期＿＿來上課，因為他感冒了。",
+                    pinyin: "Tā shàng gè xīngqī ______ lái shàngkè, yīnwèi tā gǎnmào le.",
+                    options: [
+                        { key: "A", text: "沒" },
+                        { key: "B", text: "不" },
+                        { key: "C", text: "不太" }
+                    ],
+                    answer: "A",
+                    explanation: "Mốc thời gian quá khứ <strong>上個星期</strong> (tuần trước) ➔ phủ định sự việc đã xảy ra dùng <strong>沒</strong>."
+                }
+            ],
+
+            // Vòng 2: Điền khuyết kép (Điền 「不」 hoặc 「沒」 vào 2 chỗ trống) - 10 câu
+            2: [
+                {
+                    q: "他（①）＿＿想去上班，所以今天也（②）＿＿去公司。",
+                    pinyin: "Tā (1)____ xiǎng qù shàngbān, suǒyǐ jīntiān yě (2)____ qù gōngsī.",
+                    choices: [
+                        { key: "A", text: "① 不　/　② 沒" },
+                        { key: "B", text: "① 沒　/　② 不" },
+                        { key: "C", text: "① 不　/　② 不" }
+                    ],
+                    answer: "A",
+                    explanation: "Động từ năng nguyện <strong>想</strong> dùng <strong>不</strong> (不想); hành động đã xảy ra trong ngày có phó từ <strong>也</strong> đứng trước dùng <strong>沒</strong> (也沒去)."
+                },
+                {
+                    q: "老闆（①）＿＿問過他為什麼昨天（②）＿＿來工作。",
+                    pinyin: "Lǎobǎn (1)____ wèn guo tā wèishénme zuótiān (2)____ lái gōngzuò.",
+                    choices: [
+                        { key: "A", text: "① 不　/　② 沒" },
+                        { key: "B", text: "① 沒（有）　/　② 沒" },
+                        { key: "C", text: "① 沒　/　② 不" }
+                    ],
+                    answer: "B",
+                    explanation: "Vế ① đi với trợ từ <strong>過</strong> (問過) và vế ② có mốc quá khứ <strong>昨天</strong> nên cả hai đều dùng <strong>沒（有）</strong>."
+                },
+                {
+                    q: "明天我（①）＿＿去學校，因為我（②）＿＿有課。",
+                    pinyin: "Míngtiān wǒ (1)____ qù xuéxiào, yīnwèi wǒ (2)____ yǒu kè.",
+                    choices: [
+                        { key: "A", text: "① 沒　/　② 不" },
+                        { key: "B", text: "① 不　/　② 不" },
+                        { key: "C", text: "① 不　/　② 沒" }
+                    ],
+                    answer: "C",
+                    explanation: "Vế ① là hành động chưa xảy ra ở tương lai (<strong>明天</strong>) nên dùng <strong>不</strong>; vế ② phủ định động từ <strong>有</strong> bắt buộc dùng <strong>沒</strong> (沒有課)."
+                },
+                {
+                    q: "他在公司很（①）＿＿開心，覺得工作（②）＿＿意思。",
+                    pinyin: "Tā zài gōngsī hěn (1)____ kāixīn, juéde gōngzuò (2)____ yìsi.",
+                    choices: [
+                        { key: "A", text: "① 不　/　② 沒（有）" },
+                        { key: "B", text: "① 沒　/　② 不" },
+                        { key: "C", text: "① 不　/　② 不" }
+                    ],
+                    answer: "A",
+                    explanation: "Vế ① phủ định tính từ <strong>開心</strong> dùng <strong>不</strong> (很不開心); vế ② là cụm <strong>沒有意思 / 沒意思</strong> (không có ý nghĩa / nhàm chán)."
+                },
+                {
+                    q: "我平時（①）＿＿喝咖啡，今天早上也（②）＿＿喝。",
+                    pinyin: "Wǒ píngshí (1)____ hē kāfēi, jīntiān zǎoshang yě (2)____ hē.",
+                    choices: [
+                        { key: "A", text: "① 沒　/　② 沒" },
+                        { key: "B", text: "① 不　/　② 沒" },
+                        { key: "C", text: "① 不　/　② 不" }
+                    ],
+                    answer: "B",
+                    explanation: "Vế ① nói về thói quen thường ngày (<strong>平時</strong>) dùng <strong>不</strong>; vế ② nói về thời điểm đã qua sáng nay (<strong>今天早上</strong>) dùng <strong>沒</strong>."
+                },
+                {
+                    q: "昨天晚上我（①）＿＿買那雙鞋，因為（②）＿＿帶夠錢。",
+                    pinyin: "Zuótiān wǎnshang wǒ (1)____ mǎi nà shuāng xié, yīnwèi (2)____ dài gòu qián.",
+                    choices: [
+                        { key: "A", text: "① 沒　/　② 沒" },
+                        { key: "B", text: "① 不　/　② 沒" },
+                        { key: "C", text: "① 沒　/　② 不" }
+                    ],
+                    answer: "A",
+                    explanation: "Cả hai hành động mua giày và mang đủ tiền đều thuộc mốc quá khứ <strong>昨天晚上</strong> nên đều dùng <strong>沒</strong>."
+                },
+                {
+                    q: "老師（①）＿＿知道他為什麼（②）＿＿喜歡學漢字。",
+                    pinyin: "Lǎoshī (1)____ zhīdào tā wèishénme (2)____ xǐhuān xué Hànzì.",
+                    choices: [
+                        { key: "A", text: "① 沒　/　② 不" },
+                        { key: "B", text: "① 不　/　② 沒" },
+                        { key: "C", text: "① 不　/　② 不" }
+                    ],
+                    answer: "C",
+                    explanation: "<strong>知道</strong> (biết) là động từ nhận thức và <strong>喜歡</strong> (thích) là động từ tâm lý ➔ cả hai đều dùng <strong>不</strong>."
+                },
+                {
+                    q: "我以前（①）＿＿吃過牛肉，現在也（②）＿＿吃牛肉。",
+                    pinyin: "Wǒ yǐqián (1)____ chī guo niúròu, xiànzài yě (2)____ chī niúròu.",
+                    choices: [
+                        { key: "A", text: "① 不　/　② 沒" },
+                        { key: "B", text: "① 沒（有）　/　② 不" },
+                        { key: "C", text: "① 沒　/　② 沒" }
+                    ],
+                    answer: "B",
+                    explanation: "Vế ① đi với <strong>過</strong> (trải nghiệm quá khứ) dùng <strong>沒（有）</strong>; vế ② diễn tả thói quen kiêng ăn ở hiện tại (<strong>現在</strong>) dùng <strong>不</strong>."
+                },
+                {
+                    q: "這件衣服（①）＿＿貴，可惜我今天（②）＿＿時間去買。",
+                    pinyin: "Zhè jiàn yīfu (1)____ guì, kěxī wǒ jīntiān (2)____ shíjiān qù mǎi.",
+                    choices: [
+                        { key: "A", text: "① 不　/　② 沒（有）" },
+                        { key: "B", text: "① 沒　/　② 不" },
+                        { key: "C", text: "① 不　/　② 不" }
+                    ],
+                    answer: "A",
+                    explanation: "Vế ① phủ định tính từ <strong>貴</strong> dùng <strong>不</strong>; vế ② phủ định sự sở hữu thời gian (<strong>沒有時間 / 沒時間</strong>)."
+                },
+                {
+                    q: "他（①）＿＿是台灣人，他也（②）＿＿去過台北旅遊。",
+                    pinyin: "Tā (1)____ shì Táiwānrén, tā yě (2)____ qù guo Táiběi lǚyóu.",
+                    choices: [
+                        { key: "A", text: "① 沒　/　② 不" },
+                        { key: "B", text: "① 不　/　② 不" },
+                        { key: "C", text: "① 不　/　② 沒（有）" }
+                    ],
+                    answer: "C",
+                    explanation: "Vế ① phủ định động từ <strong>是</strong> dùng <strong>不</strong> (不是); vế ② đi với trợ từ <strong>過</strong> (去過) dùng <strong>沒（有）</strong>."
+                }
+            ],
+
+            // Vòng 3: Thử thách biến điệu & Sửa lỗi sai - 10 câu
+            3: [
+                {
+                    badge: "🔊 Thử thách biến điệu",
+                    q: "Chọn cách đọc đúng của cụm từ 「不是」:",
+                    speakText: "不是",
+                    options: [
+                        { key: "A", text: "bù shì (thanh 4 + thanh 4)" },
+                        { key: "B", text: "bú shì (thanh 2 + thanh 4)" }
+                    ],
+                    answer: "B",
+                    explanation: "Vì chữ <strong>是 (shì)</strong> mang thanh 4 nên chữ <strong>不</strong> đứng trước bắt buộc biến điệu thành thanh 2: <strong>bú shì</strong>!"
+                },
+                {
+                    badge: "🔊 Thử thách biến điệu",
+                    q: "Chọn cách đọc đúng của cụm từ 「不喜歡」:",
+                    speakText: "不喜歡",
+                    options: [
+                        { key: "A", text: "bù xǐhuān (giữ nguyên thanh 4)" },
+                        { key: "B", text: "bú xǐhuān (đổi thành thanh 2)" }
+                    ],
+                    answer: "A",
+                    explanation: "Vì chữ <strong>喜 (xǐ)</strong> mang thanh 3 nên chữ <strong>不</strong> giữ nguyên thanh 4 gốc: <strong>bù xǐhuān</strong>!"
+                },
+                {
+                    badge: "🚨 Bắt lỗi ngữ pháp",
+                    q: "Câu sau Đúng hay Sai? 「他想不去上班。」",
+                    options: [
+                        { key: "A", text: "Đúng ✅" },
+                        { key: "B", text: "Sai ❌" }
+                    ],
+                    answer: "B",
+                    explanation: "<strong>Sai ❌</strong> — Phải đặt <strong>「不」</strong> ngay trước động từ năng nguyện <strong>想</strong>: <span class='zh-text font-bold text-emerald-800'>「他不想去上班。」</span> (Anh ấy không muốn đi làm)."
+                },
+                {
+                    badge: "🚨 Bắt lỗi ngữ pháp",
+                    q: "Câu sau Đúng hay Sai? 「他今天沒也去公司。」",
+                    options: [
+                        { key: "A", text: "Đúng ✅" },
+                        { key: "B", text: "Sai ❌" }
+                    ],
+                    answer: "B",
+                    explanation: "<strong>Sai ❌</strong> — Phó từ <strong>「也」</strong> phải đứng trước từ phủ định <strong>沒</strong>: <span class='zh-text font-bold text-emerald-800'>「他今天也沒去公司。」</span> (Hôm nay anh ấy cũng không đến công ty)."
+                },
+                {
+                    badge: "🔊 Thử thách biến điệu",
+                    q: "Chọn cách đọc đúng của cụm từ 「不會」 (không biết):",
+                    speakText: "不會",
+                    options: [
+                        { key: "A", text: "bù huì (thanh 4 + thanh 4)" },
+                        { key: "B", text: "bú huì (thanh 2 + thanh 4)" }
+                    ],
+                    answer: "B",
+                    explanation: "Chữ <strong>會 (huì)</strong> mang thanh 4 nên <strong>不</strong> đứng trước biến điệu thành thanh 2: <strong>bú huì</strong>!"
+                },
+                {
+                    badge: "🔊 Thử thách biến điệu",
+                    q: "Chọn cách đọc đúng của cụm từ 「不知道」 (không biết):",
+                    speakText: "不知道",
+                    options: [
+                        { key: "A", text: "bù zhīdào (thanh 4 + thanh 1)" },
+                        { key: "B", text: "bú zhīdào (thanh 2 + thanh 1)" }
+                    ],
+                    answer: "A",
+                    explanation: "Chữ <strong>知 (zhī)</strong> mang thanh 1 nên <strong>不</strong> giữ nguyên thanh 4: <strong>bù zhīdào</strong>!"
+                },
+                {
+                    badge: "🚨 Bắt lỗi ngữ pháp",
+                    q: "Câu sau Đúng hay Sai? 「我不有作業。」",
+                    options: [
+                        { key: "A", text: "Đúng ✅" },
+                        { key: "B", text: "Sai ❌" }
+                    ],
+                    answer: "B",
+                    explanation: "<strong>Sai ❌</strong> — Động từ <strong>有</strong> không bao giờ phủ định bằng 不, phải sửa thành: <span class='zh-text font-bold text-emerald-800'>「我沒有作業 / 我沒作業。」</span>"
+                },
+                {
+                    badge: "🚨 Bắt lỗi ngữ pháp",
+                    q: "Câu sau Đúng hay Sai? 「我昨天不去看電影。」",
+                    options: [
+                        { key: "A", text: "Đúng ✅" },
+                        { key: "B", text: "Sai ❌" }
+                    ],
+                    answer: "B",
+                    explanation: "<strong>Sai ❌</strong> — Mốc thời gian <strong>昨天</strong> (hôm qua) là quá khứ nên phải dùng <strong>沒</strong>: <span class='zh-text font-bold text-emerald-800'>「我昨天沒去看電影。」</span>"
+                },
+                {
+                    badge: "🔊 Thử thách biến điệu",
+                    q: "Chọn cách đọc đúng của cụm từ 「不貴」 (không đắt):",
+                    speakText: "不貴",
+                    options: [
+                        { key: "A", text: "bù guì (thanh 4 + thanh 4)" },
+                        { key: "B", text: "bú guì (thanh 2 + thanh 4)" }
+                    ],
+                    answer: "B",
+                    explanation: "Chữ <strong>貴 (guì)</strong> mang thanh 4 nên <strong>不</strong> đứng trước biến điệu thành thanh 2: <strong>bú guì</strong>!"
+                },
+                {
+                    badge: "🚨 Bắt lỗi ngữ pháp",
+                    q: "Câu sau Đúng hay Sai? 「我不去過臺灣。」",
+                    options: [
+                        { key: "A", text: "Đúng ✅" },
+                        { key: "B", text: "Sai ❌" }
+                    ],
+                    answer: "B",
+                    explanation: "<strong>Sai ❌</strong> — Trợ từ <strong>過</strong> chỉ trải nghiệm quá khứ nên phải dùng <strong>沒有 / 沒</strong>: <span class='zh-text font-bold text-emerald-800'>「我沒有去過臺灣。」</span>"
+                }
+            ],
+
+            // Vòng 4: Câu hỏi phản xạ giao tiếp (Trả lời nhanh dùng 不 / 沒) - 10 câu
+            4: [
+                {
+                    question: "你是不是大學生？",
+                    pinyin: "Nǐ shì bu shì dàxuéshēng?",
+                    meaning: "Bạn có phải sinh viên đại học không?",
+                    options: [
+                        { key: "A", text: "我不是大學生。(Tôi không phải sinh viên đại học.)" },
+                        { key: "B", text: "我沒是大學生。(Dùng sai 沒 với 是)" }
+                    ],
+                    answer: "A",
+                    explanation: "Câu hỏi chính phản dùng <strong>是不是</strong> ➔ Trả lời phủ định dùng <strong>不是 (bú shì)</strong>!"
+                },
+                {
+                    question: "你覺得學習有沒有意思？",
+                    pinyin: "Nǐ juéde xuéxí yǒu méiyǒu yìsi?",
+                    meaning: "Bạn thấy việc học có thú vị không?",
+                    options: [
+                        { key: "A", text: "我覺得學習不意思。" },
+                        { key: "B", text: "我覺得學習沒有意思 / 沒意思。" }
+                    ],
+                    answer: "B",
+                    explanation: "Câu hỏi dùng <strong>有沒有意思</strong> ➔ Trả lời phủ định dùng <strong>沒有意思 / 沒意思</strong> (không thú vị / nhàm chán)."
+                },
+                {
+                    question: "你的作業多不多？",
+                    pinyin: "Nǐ de zuòyè duō bu duō?",
+                    meaning: "Bài tập của bạn có nhiều không?",
+                    options: [
+                        { key: "A", text: "我的作業不多。" },
+                        { key: "B", text: "我的作業沒多。" }
+                    ],
+                    answer: "A",
+                    explanation: "<strong>多</strong> (nhiều) là tính từ (câu hỏi chính phản <strong>多不多</strong>) ➔ Phủ định tính từ dùng <strong>不多 (bù duō)</strong>."
+                },
+                {
+                    question: "你昨天有沒有複習生詞？",
+                    pinyin: "Nǐ zuótiān yǒu méiyǒu fùxí shēngcí?",
+                    meaning: "Hôm qua bạn có ôn từ mới không?",
+                    options: [
+                        { key: "A", text: "我昨天不複習生詞。" },
+                        { key: "B", text: "我昨天沒（有）複習生詞。" }
+                    ],
+                    answer: "B",
+                    explanation: "Có mốc thời gian quá khứ <strong>昨天</strong> và cấu trúc <strong>有沒有 + V</strong> ➔ Trả lời phủ định dùng <strong>沒（有）複習生詞</strong>."
+                },
+                {
+                    question: "你有沒有去過台北？",
+                    pinyin: "Nǐ yǒu méiyǒu qù guo Táiběi?",
+                    meaning: "Bạn đã từng đi Đài Bắc chưa?",
+                    options: [
+                        { key: "A", text: "我沒有去過台北。" },
+                        { key: "B", text: "我不去過台北。" }
+                    ],
+                    answer: "A",
+                    explanation: "Hỏi trải nghiệm đã qua <strong>有沒有 + V + 過</strong> ➔ Trả lời phủ định bắt buộc dùng <strong>沒有去過 (hoặc 沒去過)</strong>."
+                },
+                {
+                    question: "你喜不喜歡喝咖啡？",
+                    pinyin: "Nǐ xǐ bu xǐhuān hē kāfēi?",
+                    meaning: "Bạn có thích uống cà phê không?",
+                    options: [
+                        { key: "A", text: "我沒喜歡喝咖啡。" },
+                        { key: "B", text: "我不喜歡喝咖啡。" }
+                    ],
+                    answer: "B",
+                    explanation: "Phủ định động từ tâm lý <strong>喜歡</strong> dùng <strong>不</strong>: <strong>我不喜歡喝咖啡</strong> (bù xǐhuān)."
+                },
+                {
+                    question: "你今天晚上有沒有時間？",
+                    pinyin: "Nǐ jīntiān wǎnshang yǒu méiyǒu shíjiān?",
+                    meaning: "Tối nay bạn có thời gian không?",
+                    options: [
+                        { key: "A", text: "我今天晚上沒時間。" },
+                        { key: "B", text: "我今天晚上不時間。" }
+                    ],
+                    answer: "A",
+                    explanation: "Phủ định sở hữu <strong>有時間</strong> dùng <strong>沒有時間 / 沒時間</strong>."
+                },
+                {
+                    question: "你會不會騎腳踏車？",
+                    pinyin: "Nǐ huì bu huì qí jiǎotàchē?",
+                    meaning: "Bạn có biết đi xe đạp không?",
+                    options: [
+                        { key: "A", text: "我沒會騎腳踏車。" },
+                        { key: "B", text: "我不會騎腳踏車。" }
+                    ],
+                    answer: "B",
+                    explanation: "Động từ năng nguyện <strong>會</strong> phủ định bằng <strong>不</strong>: <strong>我不會騎腳踏車</strong> (bú huì)."
+                },
+                {
+                    question: "今天早上你吃早餐了沒有？",
+                    pinyin: "Jīntiān zǎoshang nǐ chī zǎocān le méiyǒu?",
+                    meaning: "Sáng nay bạn đã ăn sáng chưa?",
+                    options: [
+                        { key: "A", text: "我今天早上沒吃早餐。" },
+                        { key: "B", text: "我今天早上不吃早餐。" }
+                    ],
+                    answer: "A",
+                    explanation: "Hỏi hành động đã diễn ra sáng nay chưa (<strong>...了沒有</strong>) ➔ Trả lời phủ định dùng <strong>沒吃早餐</strong>."
+                },
+                {
+                    question: "這件衣服貴不貴？",
+                    pinyin: "Zhè jiàn yīfu guì bu guì?",
+                    meaning: "Bộ quần áo này có đắt không?",
+                    options: [
+                        { key: "A", text: "這件衣服沒貴。" },
+                        { key: "B", text: "這件衣服不貴，很便宜。" }
+                    ],
+                    answer: "B",
+                    explanation: "<strong>貴</strong> (đắt) là tính từ ➔ Phủ định tính từ dùng <strong>不貴</strong> (bú guì)."
+                }
+            ]
+        };
+
+        /* ==================== 4. GAME STATE & ENGINE ==================== */
+        let totalPoints = 0;
+        let activeRound = 1;
+        let qIndex = 0;
+        let answered = false;
+        let roundScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        let roundAnsweredMap = { 1: {}, 2: {}, 3: {}, 4: {} };
+
+        function switchMode(mode) {
+            playTone('click');
+            ['home', 'study', 'game', 'summary'].forEach(v => {
+                document.getElementById(`view-${v}`).classList.add('hidden');
+            });
+            document.getElementById(`view-${mode}`).classList.remove('hidden');
+
+            const topTitle = document.getElementById('top-bar-title');
+            if (mode === 'home') topTitle.classList.add('hidden');
+            else topTitle.classList.remove('hidden');
+
+            if (viewHistory[viewHistory.length - 1] !== mode) {
+                viewHistory.push(mode);
+            }
+
+            if (mode === 'game') {
+                renderRoundQuestion();
+            }
+        }
+
+        function goBack() {
+            if (viewHistory.length > 1) {
+                viewHistory.pop();
+                switchMode(viewHistory[viewHistory.length - 1]);
+            } else {
+                switchMode('home');
+            }
+        }
+
+        function switchStudyTab(tab) {
+            playTone('click');
+            const isTheory = tab === 'theory';
+            document.getElementById('study-theory-content').classList.toggle('hidden', !isTheory);
+            document.getElementById('study-flashcards-content').classList.toggle('hidden', isTheory);
+
+            document.getElementById('subtab-theory').className = isTheory
+                ? "px-3 py-1 rounded-xl text-xs font-extrabold bg-[#3B82F6] text-white shadow-sm transition"
+                : "px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-600 transition";
+            document.getElementById('subtab-flashcards').className = !isTheory
+                ? "px-3 py-1 rounded-xl text-xs font-extrabold bg-[#F97316] text-white shadow-sm transition"
+                : "px-3 py-1 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-600 transition";
+
+            if (!isTheory) renderFlashcard();
+        }
+
+        function selectRound(roundNum) {
+            playTone('click');
+            activeRound = roundNum;
+            qIndex = 0;
+            updateRoundTabsUI();
+            renderRoundQuestion();
+        }
+
+        function updateRoundTabsUI() {
+            [1, 2, 3, 4].forEach(r => {
+                const tab = document.getElementById(`round-tab-${r}`);
+                const totalQ = GAME_ROUNDS[r].length;
+                document.getElementById(`round-status-${r}`).textContent = `${roundScores[r]}/${totalQ}`;
+
+                if (r === activeRound) {
+                    tab.className = "p-2 rounded-xl border-2 text-left transition flex items-center justify-between bg-[#2563EB] text-white border-blue-700 shadow-sm";
+                    tab.querySelector('div div:first-child').className = "text-[10px] font-bold text-blue-100";
+                    document.getElementById(`round-status-${r}`).className = "text-xs bg-white text-[#1D4ED8] px-2 py-0.5 rounded-full font-black";
+                } else {
+                    tab.className = "p-2 rounded-xl border-2 text-left transition flex items-center justify-between bg-white text-slate-900 border-slate-200 hover:border-[#F97316]";
+                    tab.querySelector('div div:first-child').className = "text-[10px] font-bold text-[#EA580C]";
+                    document.getElementById(`round-status-${r}`).className = "text-xs bg-orange-100 text-[#EA580C] px-2 py-0.5 rounded-full font-bold";
+                }
+            });
+        }
+
+        function renderRoundQuestion() {
+            answered = false;
+            const list = GAME_ROUNDS[activeRound];
+            const item = list[qIndex];
+            const stage = document.getElementById('game-stage');
+
+            document.getElementById('round-progress-bar').style.width = `${((qIndex + 1) / list.length) * 100}%`;
+
+            if (activeRound === 1) {
+                stage.innerHTML = `
+                    <div class="bg-white border-2 border-[#3B82F6] rounded-2xl overflow-hidden shadow-sm">
+                        <div class="bg-[#2563EB] text-white px-4 py-1.5 flex items-center justify-between text-xs font-extrabold">
+                            <span>Vòng 1 • Câu ${qIndex + 1}/${list.length}</span>
+                            <button onclick="speakChinese('${item.q.replace(/＿＿/g, '')}')" class="bg-white text-[#1D4ED8] hover:bg-blue-50 px-2.5 py-0.5 rounded-lg font-extrabold">🔊 Nghe câu</button>
+                        </div>
+                        <div class="p-4 space-y-3.5">
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                                <p class="zh-text text-2xl sm:text-3xl font-black text-slate-950">${item.q}</p>
+                                <p class="text-xs sm:text-sm text-[#2563EB] font-semibold mt-1">${item.pinyin}</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                ${item.options.map(opt => `
+                                    <button id="opt-${opt.key}" onclick="submitAnswer('${opt.key}', '${item.answer}')"
+                                        class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-[#3B82F6] bg-white hover:bg-blue-50 flex items-center gap-3 transition cursor-pointer shadow-sm">
+                                        <span class="w-9 h-9 rounded-xl bg-[#2563EB] text-white font-black flex items-center justify-center shrink-0">${opt.key}</span>
+                                        <span class="zh-text text-xl font-black text-slate-950">${opt.text}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div id="feedback-panel" class="hidden"></div>
+                `;
+            } else if (activeRound === 2) {
+                stage.innerHTML = `
+                    <div class="bg-white border-2 border-[#F97316] rounded-2xl overflow-hidden shadow-sm">
+                        <div class="bg-[#EA580C] text-white px-4 py-1.5 text-xs font-extrabold">
+                            ✍️ Vòng 2: Điền khuyết kép • Câu ${qIndex + 1}/${list.length}
+                        </div>
+                        <div class="p-4 space-y-3.5">
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                                <p class="zh-text text-xl sm:text-2xl font-black text-slate-950">${item.q}</p>
+                                <p class="text-xs sm:text-sm text-[#EA580C] font-semibold mt-1">${item.pinyin}</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                ${item.choices.map(opt => `
+                                    <button id="opt-${opt.key}" onclick="submitAnswer('${opt.key}', '${item.answer}')"
+                                        class="p-3.5 rounded-2xl border-2 border-slate-200 hover:border-[#F97316] bg-white hover:bg-orange-50 flex items-center gap-3 transition cursor-pointer shadow-sm">
+                                        <span class="w-9 h-9 rounded-xl bg-[#EA580C] text-white font-black flex items-center justify-center shrink-0">${opt.key}</span>
+                                        <span class="zh-text text-base sm:text-lg font-extrabold text-slate-950">${opt.text}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div id="feedback-panel" class="hidden"></div>
+                `;
+            } else if (activeRound === 3) {
+                stage.innerHTML = `
+                    <div class="bg-white border-2 border-[#3B82F6] rounded-2xl overflow-hidden shadow-sm">
+                        <div class="bg-gradient-to-r from-[#2563EB] to-[#EA580C] text-white px-4 py-1.5 flex items-center justify-between text-xs font-extrabold">
+                            <span>${item.badge} • Câu ${qIndex + 1}/${list.length}</span>
+                            ${item.speakText ? `<button onclick="speakChinese('${item.speakText}')" class="bg-white text-[#1D4ED8] hover:bg-blue-50 px-2.5 py-0.5 rounded-lg font-extrabold">🔊 Nghe phát âm chuẩn</button>` : ''}
+                        </div>
+                        <div class="p-4 space-y-3.5">
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                                <p class="zh-text text-xl sm:text-2xl font-black text-slate-950">${item.q}</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                ${item.options.map(opt => `
+                                    <button id="opt-${opt.key}" onclick="submitAnswer('${opt.key}', '${item.answer}')"
+                                        class="p-4 rounded-2xl border-2 border-slate-200 hover:border-[#3B82F6] bg-white hover:bg-blue-50 flex items-center gap-3 transition cursor-pointer shadow-sm text-left">
+                                        <span class="w-9 h-9 rounded-xl bg-[#2563EB] text-white font-black flex items-center justify-center shrink-0">${opt.key}</span>
+                                        <span class="font-extrabold text-slate-950 text-sm sm:text-base">${opt.text}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div id="feedback-panel" class="hidden"></div>
+                `;
+            } else if (activeRound === 4) {
+                stage.innerHTML = `
+                    <div class="bg-white border-2 border-[#F97316] rounded-2xl overflow-hidden shadow-sm">
+                        <div class="bg-[#EA580C] text-white px-4 py-1.5 flex items-center justify-between text-xs font-extrabold">
+                            <span>💬 Vòng 4: Phản xạ câu hỏi chính phản • Câu ${qIndex + 1}/${list.length}</span>
+                            <button onclick="speakChinese('${item.question}')" class="bg-white text-[#EA580C] hover:bg-orange-50 px-2.5 py-0.5 rounded-lg font-extrabold">🔊 Nghe câu hỏi</button>
+                        </div>
+                        <div class="p-4 space-y-3">
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center">
+                                <p class="zh-text text-2xl sm:text-3xl font-black text-slate-950">${item.question}</p>
+                                <p class="text-xs sm:text-sm text-[#2563EB] font-bold mt-1">${item.pinyin}</p>
+                                <p class="text-xs text-slate-500 italic mt-0.5">(${item.meaning})</p>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2.5">
+                                ${item.options.map(opt => `
+                                    <button id="opt-${opt.key}" onclick="submitAnswer('${opt.key}', '${item.answer}')"
+                                        class="p-3 rounded-2xl border-2 border-slate-200 hover:border-[#3B82F6] bg-white hover:bg-blue-50 flex items-center gap-3 transition cursor-pointer shadow-sm text-left">
+                                        <span class="w-9 h-9 rounded-xl bg-[#2563EB] text-white font-black flex items-center justify-center shrink-0">${opt.key}</span>
+                                        <span class="zh-text font-extrabold text-slate-950 text-sm sm:text-base">${opt.text}</span>
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div id="feedback-panel" class="hidden"></div>
+                `;
+            }
+        }
+
+        function submitAnswer(chosenKey, correctKey) {
+            if (answered) return;
+            answered = true;
+
+            const isCorrect = chosenKey === correctKey;
+            const list = GAME_ROUNDS[activeRound];
+            const item = list[qIndex];
+
+            ['A', 'B', 'C'].forEach(k => {
+                const btn = document.getElementById(`opt-${k}`);
+                if (!btn) return;
+                btn.disabled = true;
+                if (k === correctKey) {
+                    btn.className = "p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-100 flex items-center gap-3 shadow-md text-left";
+                } else if (k === chosenKey && !isCorrect) {
+                    btn.className = "p-3.5 rounded-2xl border-2 border-rose-600 bg-rose-100 flex items-center gap-3 text-left";
+                } else {
+                    btn.classList.add('opacity-45');
+                }
+            });
+
+            if (isCorrect) {
+                playTone('correct');
+                launchFireworks(3);
+                if (!roundAnsweredMap[activeRound][qIndex]) {
+                    roundAnsweredMap[activeRound][qIndex] = true;
+                    roundScores[activeRound]++;
+                    totalPoints += 10;
+                    document.getElementById('global-score').textContent = totalPoints;
+                    updateRoundTabsUI();
+                }
+            } else {
+                playTone('wrong');
+            }
+
+            const isLastInRound = qIndex >= list.length - 1;
+            const nextBtnLabel = isLastInRound
+                ? (activeRound < 4 ? `Sang Vòng ${activeRound + 1} ➔` : `Xem Bảng Tổng Kết 🏆`)
+                : `Câu tiếp theo ➔`;
+
+            const fb = document.getElementById('feedback-panel');
+            fb.className = isCorrect
+                ? "bg-emerald-50 border-2 border-emerald-500 rounded-2xl p-3.5 shadow-md animate-pop flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3"
+                : "bg-rose-50 border-2 border-rose-500 rounded-2xl p-3.5 shadow-md animate-pop flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3";
+
+            fb.innerHTML = `
+                <div class="space-y-1 text-xs sm:text-sm">
+                    <div class="font-black ${isCorrect ? 'text-emerald-800' : 'text-rose-800'} text-sm sm:text-base">
+                        ${isCorrect ? '🎉 Chính xác! Tuyệt vời quá! (+10 điểm)' : '💡 Chưa chính xác rồi! Cùng xem giải thích nhé:'}
+                    </div>
+                    <p class="text-zinc-800 leading-relaxed">${item.explanation}</p>
+                </div>
+                <button onclick="advanceQuestion()" class="btn-3d-black text-white font-extrabold px-5 py-2.5 rounded-xl text-sm shrink-0 self-end sm:self-center cursor-pointer">
+                    ${nextBtnLabel}
+                </button>
+            `;
+            fb.classList.remove('hidden');
+        }
+
+        function advanceQuestion() {
+            const list = GAME_ROUNDS[activeRound];
+            if (qIndex < list.length - 1) {
+                qIndex++;
+                renderRoundQuestion();
+            } else if (activeRound < 4) {
+                selectRound(activeRound + 1);
+            } else {
+                showFinalSummary();
+            }
+        }
+
+        function showFinalSummary() {
+            playTone('fanfare');
+            launchFireworks(6);
+            document.getElementById('sum-r1').textContent = `${roundScores[1]} / ${GAME_ROUNDS[1].length}`;
+            document.getElementById('sum-r2').textContent = `${roundScores[2]} / ${GAME_ROUNDS[2].length}`;
+            document.getElementById('sum-r3').textContent = `${roundScores[3]} / ${GAME_ROUNDS[3].length}`;
+            document.getElementById('sum-r4').textContent = `${roundScores[4]} / ${GAME_ROUNDS[4].length}`;
+            document.getElementById('sum-total-pts').textContent = `${totalPoints} điểm`;
+
+            const totalCorrect = roundScores[1] + roundScores[2] + roundScores[3] + roundScores[4];
+            const rankEl = document.getElementById('final-rank-title');
+            if (totalCorrect >= 35) rankEl.textContent = "🏆 Xuất Sắc! Bậc Thầy Ngữ Pháp A2!";
+            else if (totalCorrect >= 25) rankEl.textContent = "🌟 Giỏi Lắm! Bạn Nắm Bài Rất Vững!";
+            else rankEl.textContent = "💪 Hoàn Thành Tốt! Ôn Thêm Thẻ Để Đạt Điểm Tối Đa Nhé!";
+
+            switchMode('summary');
+        }
+
+        function resetAllGame() {
+            totalPoints = 0;
+            roundScores = { 1: 0, 2: 0, 3: 0, 4: 0 };
+            roundAnsweredMap = { 1: {}, 2: {}, 3: {}, 4: {} };
+            document.getElementById('global-score').textContent = '0';
+            activeRound = 1;
+            qIndex = 0;
+            updateRoundTabsUI();
+            switchMode('game');
+        }
+    </script>
+</body>
+</html>
